@@ -1,0 +1,295 @@
+# Save as .github/workflows/snake.yml in the Rilwankhan/Rilwankhan repository.
+# Builds every image used by README.md and publishes them to the "output" branch.
+name: Build profile assets
+
+on:
+  schedule:
+    - cron: "17 0 * * *" # daily, 05:47 IST
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths: [".github/workflows/snake.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#8b5cf6&color_dots=#111c33,#1e3a8a,#2563eb,#3b82f6,#93c5fd
+
+      - name: Generate header, cards, statistics and footer
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, urllib.request
+          from xml.sax.saxutils import escape
+
+          LOGIN = os.environ["LOGIN"]
+          OUT = "dist"
+          BG, PANEL, LINE = "#0a1024", "#101a36", "#22315c"
+          TEXT, MUTED = "#e6edff", "#93a4c8"
+          BLUE, PURPLE, CYAN = "#3b82f6", "#8b5cf6", "#38bdf8"
+          SANS = "'Segoe UI',Inter,Helvetica,Arial,sans-serif"
+          MONO = "'JetBrains Mono','Fira Code',Consolas,Menlo,monospace"
+
+          def svg(name, w, h, label, body, css=""):
+              head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">'
+                      f'<title>{escape(label)}</title><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0">'
+                      f'<stop offset="0" stop-color="{BLUE}"/><stop offset="1" stop-color="{PURPLE}"/></linearGradient></defs>'
+                      f'<style>text{{font-family:{SANS}}}.m{{font-family:{MONO}}}{css}'
+                      '@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>')
+              with open(f"{OUT}/{name}.svg", "w", encoding="utf-8") as f:
+                  f.write(head + body + "</svg>")
+
+          def t(x, y, s, size=14, fill=TEXT, weight=400, extra=""):
+              return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{weight}" {extra}>{escape(str(s))}</text>'
+
+          def box(x, y, w, h, fill=BG, r=14, stroke=LINE):
+              return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}"/>'
+
+          def header():
+              b = box(1, 1, 898, 258, r=20)
+              b += f'<circle class="a" cx="760" cy="40" r="140" fill="{PURPLE}" opacity=".12"/>'
+              b += f'<circle class="a" cx="90" cy="250" r="130" fill="{BLUE}" opacity=".12"/>'
+              b += t(52, 70, "HELLO, I'M", 14, CYAN, 600, 'letter-spacing="4"')
+              b += t(50, 128, "Rilwankhan B.", 52, TEXT, 800)
+              b += f'<rect x="52" y="148" width="330" height="4" rx="2" fill="url(#g)"/>'
+              b += t(52, 188, "Frontend-focused web developer and UI/UX designer", 17, MUTED)
+              b += t(52, 222, "India  |  rilwankhan.me", 14, MUTED, 400, 'class="m"')
+              # right side: orbit illustration
+              b += f'<g transform="translate(730 130)" fill="none">'
+              for r, c, s in ((96, BLUE, 22), (68, PURPLE, 15)):
+                  b += f'<circle r="{r}" stroke="{c}" stroke-opacity=".45" stroke-dasharray="4 7"/>'
+                  b += (f'<g><circle cx="{r}" r="7" fill="{c}"/><circle cx="{-r}" r="4" fill="{CYAN}"/>'
+                        f'<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="{s}s" repeatCount="indefinite"/></g>')
+              b += f'<circle r="42" fill="{PANEL}" stroke="url(#g)" stroke-width="2"/></g>'
+              b += t(730, 139, "</>", 26, CYAN, 700, 'text-anchor="middle" class="m"')
+              css = ".a{animation:p 7s ease-in-out infinite}@keyframes p{50%{opacity:.04}}"
+              svg("header", 900, 260, "Rilwankhan B. - web developer and UI/UX designer", b, css)
+
+          def typing():
+              titles = ["Web Developer", "Frontend Developer", "UI/UX Designer", "Full Stack Developer (learning)"]
+              slot, total, cw = 4, 16, 13.2
+              b = ""
+              for i, s in enumerate(titles):
+                  w = len(s) * cw
+                  x = 450 - w / 2
+                  a = i * slot / total
+                  k = [0, a, a + .09, a + .20, a + .24, 1]
+                  v = [0, 0, w, w, 0, 0]
+                  if i == 0:
+                      k, v = k[1:], v[1:]
+                  if i == len(titles) - 1:
+                      k, v = k[:-1], v[:-1]
+                  anim = (f'<animate attributeName="width" dur="{total}s" repeatCount="indefinite" '
+                          f'keyTimes="{";".join(f"{n:.3f}" for n in k)}" values="{";".join(f"{n:.0f}" for n in v)}"/>')
+                  b += f'<clipPath id="c{i}"><rect x="{x:.0f}" y="0" height="50" width="0">{anim}</rect></clipPath>'
+                  b += t(f"{x:.0f}", 33, s, 22, CYAN, 600, f'class="m" textLength="{w:.0f}" lengthAdjust="spacingAndGlyphs" clip-path="url(#c{i})"')
+              svg("typing", 900, 50, ", ".join(titles), box(230, 2, 440, 46, PANEL, 23) + b)
+
+          def code_card():
+              b = box(1, 1, 418, 328)
+              for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840")):
+                  b += f'<circle cx="{24 + i * 18}" cy="24" r="5" fill="{c}"/>'
+              b += t(210, 29, "developer.js", 12, MUTED, 400, 'text-anchor="middle" class="m"')
+              b += f'<path d="M1 46H419" stroke="{LINE}"/>'
+              K, S, P = PURPLE, "#7dd3fc", TEXT
+              lines = [
+                  [(K, "const "), (P, "developer = {")],
+                  [(P, "  name: "), (S, "'Rilwankhan B.'"), (P, ",")],
+                  [(P, "  focus: "), (S, "'Frontend'"), (P, ",")],
+                  [(P, "  design: "), (S, "'UI/UX with Figma'"), (P, ",")],
+                  [(P, "  degree: "), (S, "'BCA'"), (P, ",")],
+                  [(P, "  based: "), (S, "'India'"), (P, ",")],
+                  [(P, "  learning: "), (S, "'Full stack'"), (P, ",")],
+                  [(P, "};")],
+              ]
+              for i, parts in enumerate(lines):
+                  y = 80 + i * 29
+                  b += t(20, y, i + 1, 13, "#4b5d8a", 400, 'class="m"')
+                  spans = "".join(f'<tspan fill="{c}">{escape(s)}</tspan>' for c, s in parts)
+                  b += f'<text class="m l" style="animation-delay:{i * .25:.2f}s" x="48" y="{y}" font-size="14" xml:space="preserve">{spans}</text>'
+              b += f'<rect class="c" x="72" y="270" width="8" height="16" fill="{CYAN}"/>'
+              b += f'<rect x="20" y="310" width="380" height="3" rx="1.5" fill="url(#g)"/>'
+              css = (".l{animation:in .6s ease both}@keyframes in{from{opacity:0;transform:translateX(-8px)}}"
+                     ".c{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}")
+              svg("code", 420, 330, "Code card: Rilwankhan, frontend developer, BCA, India", b, css)
+
+          def stack():
+              rows = [
+                  ("Frontend", "Strongest area", ["HTML5", "CSS3", "JavaScript", "Responsive Design", "UI/UX Design"]),
+                  ("Programming", "Languages", ["Java", "Python"]),
+                  ("Backend and data", "Worked with / learning", ["Node.js", "Express.js", "Django", "Firebase", "MongoDB", "Supabase", "SQLite"]),
+                  ("Tools", "Daily workflow", ["VS Code", "Git", "GitHub", "Figma", "Vercel", "Cursor", "Claude Code", "Antigravity"]),
+              ]
+              b, y, n = "", 16, 0
+              for title, note, items in rows:
+                  chips, x, cy = "", 220, 14
+                  for item in items:
+                      w = int(len(item) * 7.8) + 40
+                      if x + w > 880:
+                          x, cy = 220, cy + 42
+                      chips += (f'<g class="h" style="animation-delay:{n * .18:.2f}s">{box(x, y + cy, w, 32, PANEL, 16)}'
+                                f'<circle cx="{x + 16}" cy="{y + cy + 16}" r="4" fill="url(#g)"/>'
+                                f'{t(x + 28, y + cy + 21, item, 13)}</g>')
+                      x, n = x + w + 10, n + 1
+                  h = cy + 46
+                  b += box(14, y, 872, h, BG) + t(34, y + 28, title, 15, TEXT, 700) + t(34, y + 47, note, 11, MUTED) + chips
+                  y += h + 12
+              label = "Technology stack. " + " ".join(f"{a}: {', '.join(c)}." for a, _, c in rows)
+              css = ".h{animation:gl 6s ease-in-out infinite}@keyframes gl{8%{opacity:.55}16%{opacity:1}}"
+              svg("stack", 900, y + 4, label, b, css)
+
+          def divider():
+              b = f'<rect x="0" y="11" width="900" height="1" fill="{LINE}"/>'
+              b += ('<rect y="10" width="180" height="3" rx="1.5" fill="url(#g)">'
+                    '<animate attributeName="x" values="0;720;0" dur="7s" repeatCount="indefinite"/></rect>')
+              svg("divider", 900, 24, "Section divider", b)
+
+          def footer():
+              wave = "M-900 60 Q-675 20 -450 60 T0 60 T450 60 T900 60 T1350 60 T1800 60 V140 H-900Z"
+              b = f'<clipPath id="r"><rect width="900" height="140" rx="20"/></clipPath><g clip-path="url(#r)">'
+              b += f'<rect width="900" height="140" fill="{BG}"/>'
+              for c, o, s, dy in ((BLUE, .35, 12, 0), (PURPLE, .35, 8, 14)):
+                  b += (f'<g transform="translate(0 {dy})"><path d="{wave}" fill="{c}" opacity="{o}">'
+                        f'<animateTransform attributeName="transform" type="translate" from="0 0" to="900 0" dur="{s}s" repeatCount="indefinite"/></path></g>')
+              b += "</g>" + t(450, 40, "Thanks for visiting. Let's build something good.", 18, TEXT, 600, 'text-anchor="middle"')
+              svg("footer", 900, 140, "Thanks for visiting", b)
+
+          def gql(query, **variables):
+              req = urllib.request.Request(
+                  "https://api.github.com/graphql",
+                  data=json.dumps({"query": query, "variables": variables}).encode(),
+                  headers={"Authorization": "bearer " + os.environ["GITHUB_TOKEN"], "User-Agent": "profile-assets"})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  res = json.load(r)
+              if res.get("errors"):
+                  raise SystemExit(res["errors"])
+              return res["data"]
+
+          def fetch():
+              u = gql("""query($login:String!){user(login:$login){
+                followers{totalCount}
+                contributionsCollection{contributionYears totalCommitContributions contributionCalendar{totalContributions}}
+              }}""", login=LOGIN)["user"]
+              repos, cursor = [], None
+              while True:
+                  page = gql("""query($login:String!,$cursor:String){user(login:$login){
+                    repositories(first:100,after:$cursor,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){
+                      pageInfo{hasNextPage endCursor}
+                      nodes{name stargazerCount languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}
+                    }}}""", login=LOGIN, cursor=cursor)["user"]["repositories"]
+                  repos += page["nodes"]
+                  if not page["pageInfo"]["hasNextPage"]:
+                      break
+                  cursor = page["pageInfo"]["endCursor"]
+              now = dt.datetime.now(dt.timezone.utc)
+              days = {}
+              for year in u["contributionsCollection"]["contributionYears"]:
+                  end = min(now, dt.datetime(year, 12, 31, 23, 59, 59, tzinfo=dt.timezone.utc))
+                  cal = gql("""query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){
+                    contributionsCollection(from:$from,to:$to){contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}""",
+                            login=LOGIN, **{"from": f"{year}-01-01T00:00:00Z", "to": end.strftime("%Y-%m-%dT%H:%M:%SZ")})
+                  for week in cal["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]:
+                      for d in week["contributionDays"]:
+                          days[d["date"]] = d["contributionCount"]
+              return u, repos, days
+
+          def streaks(days):
+              longest = run = 0
+              ordered = [days[k] for k in sorted(days)]
+              for n in ordered:
+                  run = run + 1 if n else 0
+                  longest = max(longest, run)
+              # an empty "today" does not break the current streak yet
+              if ordered and not ordered[-1]:
+                  ordered = ordered[:-1]
+              current = 0
+              for n in reversed(ordered):
+                  if not n:
+                      break
+                  current += 1
+              return current, longest
+
+          def stats(u, repos, days):
+              c = u["contributionsCollection"]
+              b = box(1, 1, 438, 208) + t(24, 34, "GitHub statistics", 16, TEXT, 700)
+              rows = [("Contributions, past year", c["contributionCalendar"]["totalContributions"]),
+                      ("Commits, past year", c["totalCommitContributions"]),
+                      ("Public repositories", len(repos)),
+                      ("Stars earned", sum(r["stargazerCount"] for r in repos)),
+                      ("Followers", u["followers"]["totalCount"])]
+              for i, (k, v) in enumerate(rows):
+                  y = 68 + i * 29
+                  b += t(24, y, k, 14, MUTED) + t(416, y, f"{v:,}", 15, CYAN, 700, 'text-anchor="end"')
+              svg("stats", 440, 210, "GitHub statistics. " + ", ".join(f"{k}: {v}" for k, v in rows), b)
+
+              sizes, colors = {}, {}
+              for r in repos:
+                  if r["name"].lower() == LOGIN.lower():
+                      continue
+                  for e in r["languages"]["edges"]:
+                      name = e["node"]["name"]
+                      sizes[name] = sizes.get(name, 0) + e["size"]
+                      colors[name] = e["node"]["color"] or MUTED
+              top = sorted(sizes.items(), key=lambda kv: -kv[1])[:5]
+              total = sum(v for _, v in top) or 1
+              b = box(1, 1, 438, 208) + t(24, 34, "Most used languages", 16, TEXT, 700)
+              x = 24.0
+              for name, v in top:
+                  w = 392 * v / total
+                  b += f'<rect x="{x:.1f}" y="50" width="{w:.1f}" height="10" fill="{colors[name]}"/>'
+                  x += w
+              for i, (name, v) in enumerate(top):
+                  y = 88 + i * 25
+                  b += f'<circle cx="30" cy="{y - 5}" r="5" fill="{colors[name]}"/>' + t(44, y, name, 13)
+                  b += t(416, y, f"{100 * v / total:.1f}%", 13, MUTED, 400, 'text-anchor="end"')
+              if not top:
+                  b += t(24, 100, "No public code yet", 13, MUTED)
+              svg("languages", 440, 210, "Most used languages: " + ", ".join(n for n, _ in top), b)
+
+              current, longest = streaks(days)
+              cols = [(sum(days.values()), "Total contributions"), (current, "Current streak (days)"), (longest, "Longest streak (days)")]
+              b = box(1, 1, 898, 138)
+              for i, (v, k) in enumerate(cols):
+                  x = 150 + i * 300
+                  b += t(x, 72, f"{v:,}", 40, CYAN if i == 1 else TEXT, 800, 'text-anchor="middle"')
+                  b += t(x, 104, k, 13, MUTED, 400, 'text-anchor="middle"')
+              for x in (300, 600):
+                  b += f'<path d="M{x} 30V110" stroke="{LINE}"/>'
+              b += (f'<circle cx="450" cy="58" r="34" fill="none" stroke="url(#g)" stroke-width="3" stroke-dasharray="164 50">'
+                    '<animateTransform attributeName="transform" type="rotate" from="0 450 58" to="360 450 58" dur="10s" repeatCount="indefinite"/></circle>')
+              svg("streak", 900, 140, ", ".join(f"{k}: {v}" for v, k in cols), b)
+
+          os.makedirs(OUT, exist_ok=True)
+          for draw in (header, typing, code_card, stack, divider, footer):
+              draw()
+          stats(*fetch())
+          PY
+
+      - name: Publish to the output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Update profile assets"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
