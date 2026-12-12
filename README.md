@@ -1,121 +1,67 @@
-<!-- Images are built by .github/workflows/snake.yml and served from the "output" branch. -->
+<div align="center">  <img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/header.svg" alt="Rilwankhan B. — Web Developer" width="100%">
+  <img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/typing.svg" alt="Frontend Developer | UI/UX Designer | Full Stack Developer in progress" width="80%">  <p>
+    <a href="https://rilwankhan.me">Portfolio</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/Rilwankhan?tab=repositories">Projects</a>
+    &nbsp;·&nbsp;
+    <a href="mailto:rilwankhan2005@gmail.com">Contact</a>
+  </p></div>About me
+I'm Rilwankhan B., a BCA student at National College, Tiruchirappalli, India and a developer who enjoys building clean, responsive, and useful web experiences.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/header.svg" width="100%" alt="Rilwankhan B. - web developer and UI/UX designer"></p>
+My strongest area is frontend development — turning ideas and designs into interfaces that are intuitive and work across devices. I also work with backend technologies and databases, and I'm continuing to grow towards full-stack development.
+- 🎓 BCA student — 2024–2027
+- 💻 Focused on frontend and web development
+- 🌱 Learning and improving through hands-on projects
+- 🚀 Portfolio: rilwankhan.me
+Tech stack
+<div align="center">  <img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/stack.svg" alt="Technologies and tools" width="100%"></div><details>
+  <summary><strong>Skills in detail</strong></summary>
+  <br>  Languages
+- JavaScript
+- Java
+- HTML5
+- CSS3
+  Frontend
+- Responsive web design
+- UI/UX implementation
+- React
+- TypeScript
+- Tailwind CSS
+  Backend and databases
+- Node.js and Express.js
+- Django
+- Firebase
+- MongoDB
+- Supabase
+- SQLite
+  Tools
+- Git and GitHub
+- VS Code
+- Figma
+- Vercel
+- Cursor
+- Claude Code
+- Antigravity
+  <sub>Some backend technologies are used in projects and are areas of continued learning.</sub>
+</details>Featured projects
+Project	What it does	Links
+Portfolio	My personal developer portfolio, featuring selected work and skills.	Live site · Source
+Marvel Theatre	A movie-themed frontend experience.	Live demo · Source
+Webcore	A web services website for presenting web development solutions.	Live demo · Source
+GadgetHub	An e-commerce project focused on product browsing, cart, accounts, and checkout workflows.	Source
 
-<p align="center"><img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/typing.svg" width="100%" alt="Web Developer, Frontend Developer, UI/UX Designer, Full Stack Developer (learning)"></p>
-
-<p align="center">
-  <a href="https://rilwankhan.me"><b>Portfolio</b></a> &nbsp;&bull;&nbsp;
-  <a href="#featured-projects"><b>Projects</b></a> &nbsp;&bull;&nbsp;
-  <a href="#connect"><b>Connect</b></a>
-</p>
-
-<p align="center"><img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/divider.svg" width="100%" alt=""></p>
-
-## About me
-
-I'm **Rilwankhan B.**, a developer from India with a Bachelor of Computer Applications (BCA). My strongest area is **frontend development**: building responsive interfaces and designing how they look and feel. I have also worked with backend tools and databases, and I'm growing towards full stack development.
-
-<table>
-<tr>
-<td width="50%" valign="middle">
-
-**Name**<br>Rilwankhan B.
-
-**Location**<br>India
-
-**Education**<br>BCA, National College, Tiruchirappalli
-
-**Roles**<br>Web Developer, Frontend Developer, UI/UX Designer
-
-**Growing into**<br>Full Stack Development
-
-**Portfolio**<br><a href="https://rilwankhan.me">rilwankhan.me</a>
-
-</td>
-<td width="50%" valign="middle">
-<img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/code.svg" width="100%" alt="Code card: Rilwankhan, frontend developer, BCA, India">
-</td>
-</tr>
-</table>
-
-<p align="center"><img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/divider.svg" width="100%" alt=""></p>
-
-## Technology stack
-
-<p align="center"><img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/stack.svg" width="100%" alt="Frontend: HTML5, CSS3, JavaScript, responsive design, UI/UX design. Programming: Java, Python. Backend and data (worked with or learning): Node.js, Express.js, Django, Firebase, MongoDB, Supabase, SQLite. Tools: VS Code, Git, GitHub, Figma, Vercel, Cursor, Claude Code, Antigravity"></p>
-
-<p align="center"><img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/divider.svg" width="100%" alt=""></p>
-
-## Featured projects
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3>Portfolio</h3>
-<p>My personal developer portfolio website.</p>
-<p><a href="https://rilwankhan.me"><b>Live site</b></a> &nbsp;|&nbsp; <a href="https://github.com/Rilwankhan/Portfolio"><b>Source code</b></a></p>
-</td>
-<td width="50%" valign="top">
-<h3>Marvel Theatre</h3>
-<p>A web project published on GitHub Pages.</p>
-<p><a href="https://rilwankhan.github.io/Marvel_Theatre/"><b>Live site</b></a> &nbsp;|&nbsp; <a href="https://github.com/Rilwankhan/Marvel_Theatre"><b>Source code</b></a></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3>Webcore</h3>
-<p>A web project hosted under the webcore07 account.</p>
-<p><a href="https://webcore07.github.io/Webcore/"><b>Live site</b></a> &nbsp;|&nbsp; <a href="https://github.com/webcore07/Webcore"><b>Source code</b></a></p>
-</td>
-<td width="50%" valign="top">
-<h3>GadgetHub</h3>
-<p>Explore the code in the GadgetHub repository.</p>
-<p><a href="https://github.com/Rilwankhan/GadgetHub"><b>Source code</b></a></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3>Bottle Media</h3>
-<p>Explore the code in the bottlemedia repository.</p>
-<p><a href="https://github.com/Rilwankhan/bottlemedia"><b>Source code</b></a></p>
-</td>
-<td width="50%" valign="top">
-<h3>BCA Alumni</h3>
-<p>A project for a BCA alumni community.</p>
-<p><a href="https://github.com/Rilwankhan/BCA-Aluminies"><b>Source code</b></a></p>
-</td>
-</tr>
-</table>
-
-<p align="center"><img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/divider.svg" width="100%" alt=""></p>
-
-## GitHub activity
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/stats.svg" width="49%" alt="GitHub statistics">
-  <img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/languages.svg" width="49%" alt="Most used languages">
-</p>
-
-<p align="center"><img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/streak.svg" width="100%" alt="GitHub contribution streak"></p>
-
-## Contribution snake
-
-<p align="center">
-  <picture>
+  <a href="https://github.com/Rilwankhan?tab=repositories">Explore all repositories →</a>
+</p>GitHub activity
+<div align="center">  <img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/stats.svg" alt="GitHub contribution statistics" width="100%">
+  <img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/languages.svg" alt="Most used languages" width="100%">
+  <img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/streak.svg" alt="GitHub contribution streak" width="100%"></div>Contribution graph
+<div align="center">  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/github-snake-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/github-snake.svg">
-    <img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/github-snake-dark.svg" width="100%" alt="Snake eating my contribution graph">
-  </picture>
-</p>
+    <img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/github-snake.svg" alt="GitHub contribution snake animation" width="100%">
+  </picture></div><div align="center">  <img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/footer.svg" alt="Thanks for visiting" width="100%">  Thanks for visiting my profile!
 
-<p align="center"><img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/divider.svg" width="100%" alt=""></p>
-
-## Connect
-
-<p align="center">
-  <a href="https://rilwankhan.me"><b>rilwankhan.me</b></a> &nbsp;&bull;&nbsp;
-  <a href="https://github.com/Rilwankhan"><b>github.com/Rilwankhan</b></a>
-</p>
-
-<p align="center"><img src="https://raw.githubusercontent.com/Rilwankhan/Rilwankhan/output/footer.svg" width="100%" alt="Thanks for visiting"></p>
+  <sub>Always learning. Always building.</sub>
+</div>
