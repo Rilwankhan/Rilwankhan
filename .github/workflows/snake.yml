@@ -1,101 +1,51 @@
+            <text x="600" y="96" fill="#9da7b3" font-family="Segoe UI,Arial" font-size="18" text-anchor="middle" letter-spacing="5">HELLO, I'M</text>
+            <text x="600" y="155" fill="url(#g)" font-family="Segoe UI,Arial" font-size="54" font-weight="800" text-anchor="middle">RILWANKHAN B.</text>
+            <text x="600" y="192" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="19" text-anchor="middle">WEB DEVELOPER  •  FRONTEND FOCUSED  •  UI/UX</text>''', 'Rilwankhan B. — Web Developer')
 
-              write_svg(
-                  "languages", 440, 210,
-                  "Most used languages: " + ", ".join(
-                      name for name, _ in top_languages
-                  ),
-                  body
-              )
+          svg('typing', 1000, 72, panel(1000,72,14) + '''
+            <text x="500" y="45" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="22" text-anchor="middle">Building responsive experiences with clean, thoughtful interfaces ✦</text>''', 'Frontend developer introduction')
 
-              streak_items = [
-                  (total, "Total contributions"),
-                  (current, "Current streak (days)"),
-                  (longest, "Longest streak (days)"),
-              ]
+          svg('code', 620, 250, panel(620,250) + '''
+            <circle cx="28" cy="28" r="6" fill="#ff6b6b"/><circle cx="50" cy="28" r="6" fill="#ffd166"/><circle cx="72" cy="28" r="6" fill="#06d6a0"/>
+            <text x="34" y="82" fill="#bc8cff" font-family="monospace" font-size="17">const developer = {</text>
+            <text x="58" y="118" fill="#e6edf3" font-family="monospace" font-size="17">name: <tspan fill="#a5d6ff">"Rilwankhan"</tspan>,</text>
+            <text x="58" y="154" fill="#e6edf3" font-family="monospace" font-size="17">focus: <tspan fill="#a5d6ff">"Frontend Development"</tspan>,</text>
+            <text x="58" y="190" fill="#e6edf3" font-family="monospace" font-size="17">learning: <tspan fill="#a5d6ff">"Full Stack"</tspan></text>
+            <text x="34" y="226" fill="#bc8cff" font-family="monospace" font-size="17">};</text>''', 'Developer code card')
 
-              body = panel(1, 1, 898, 138)
-              for index, (value, label) in enumerate(streak_items):
-                  x = 150 + index * 300
-                  body += text(
-                      x, 72, f"{value:,}", 40,
-                      CYAN if index == 1 else TEXT,
-                      800, 'text-anchor="middle"'
-                  )
-                  body += text(
-                      x, 104, label, 13, MUTED, 400, 'text-anchor="middle"'
-                  )
+          svg('stack', 1100, 190, panel(1100,190) + '''
+            <text x="550" y="42" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="22" font-weight="700" text-anchor="middle">TECHNOLOGY TOOLKIT</text>
+            <text x="550" y="82" fill="#58a6ff" font-family="Segoe UI,Arial" font-size="17" text-anchor="middle">FRONTEND</text>
+            <text x="550" y="108" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="18" text-anchor="middle">HTML5  •  CSS3  •  JavaScript  •  React  •  TypeScript  •  Tailwind</text>
+            <text x="550" y="142" fill="#bc8cff" font-family="Segoe UI,Arial" font-size="17" text-anchor="middle">BACKEND, DATA &amp; TOOLS</text>
+            <text x="550" y="168" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="17" text-anchor="middle">Java  •  Python  •  Node.js  •  Django  •  Firebase  •  MongoDB  •  Supabase  •  Git</text>''', 'Technology stack')
 
-              for x in (300, 600):
-                  body += f'<path d="M{x} 30V110" stroke="{LINE}"/>'
+          svg('divider', 1200, 12, '<rect x="0" y="5" width="1200" height="2" rx="1" fill="url(#g)" opacity=".65"/>', 'Section divider')
+          svg('footer', 1200, 105, panel(1200,105,16) + '''
+            <text x="600" y="47" fill="url(#g)" font-family="Segoe UI,Arial" font-size="23" font-weight="700" text-anchor="middle">THANKS FOR VISITING</text>
+            <text x="600" y="77" fill="#9da7b3" font-family="Segoe UI,Arial" font-size="15" text-anchor="middle">Let's build something meaningful together.</text>''', 'Thanks for visiting')
 
-              body += (
-                  f'<circle cx="450" cy="58" r="34" fill="none" '
-                  f'stroke="url(#gradient)" stroke-width="3" '
-                  'stroke-dasharray="164 50">'
-                  '<animateTransform attributeName="transform" type="rotate" '
-                  'from="0 450 58" to="360 450 58" dur="10s" '
-                  'repeatCount="indefinite"/></circle>'
-              )
+          svg('stats', 560, 190, panel(560,190) + '''
+            <text x="280" y="48" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="22" font-weight="700" text-anchor="middle">GITHUB PROFILE</text>
+            <text x="280" y="91" fill="#58a6ff" font-family="Segoe UI,Arial" font-size="18" text-anchor="middle">Open source • Projects • Learning</text>
+            <text x="280" y="130" fill="#9da7b3" font-family="Segoe UI,Arial" font-size="15" text-anchor="middle">Explore my repositories and contributions</text>
+            <text x="280" y="160" fill="#bc8cff" font-family="Segoe UI,Arial" font-size="14" text-anchor="middle">github.com/Rilwankhan</text>''', 'GitHub profile overview')
 
-              write_svg(
-                  "streak", 900, 140,
-                  ", ".join(f"{label}: {value}" for value, label in streak_items),
-                  body
-              )
+          svg('languages', 560, 190, panel(560,190) + '''
+            <text x="280" y="48" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="22" font-weight="700" text-anchor="middle">LANGUAGES &amp; TECHNOLOGIES</text>
+            <text x="280" y="91" fill="#58a6ff" font-family="Segoe UI,Arial" font-size="18" text-anchor="middle">JavaScript • HTML • CSS • Java • Python</text>
+            <text x="280" y="130" fill="#9da7b3" font-family="Segoe UI,Arial" font-size="15" text-anchor="middle">Building skills through hands-on projects</text>
+            <text x="280" y="160" fill="#bc8cff" font-family="Segoe UI,Arial" font-size="14" text-anchor="middle">Frontend focused • Full-stack learning</text>''', 'Languages and technologies')
 
-          # Generate decorative assets first, then live GitHub data assets.
-          make_header()
-          make_typing()
-          make_code_card()
-          make_stack()
-          make_divider()
-          make_footer()
-
-          profile, repos, contribution_days = fetch_profile_data()
-          make_statistics(profile, repos, contribution_days)
-
-          # Fail the workflow if any README asset was not generated.
-          required_files = [
-              "header.svg",
-              "typing.svg",
-              "code.svg",
-              "stack.svg",
-              "divider.svg",
-              "footer.svg",
-              "stats.svg",
-              "languages.svg",
-              "streak.svg",
-              "github-snake.svg",
-              "github-snake-dark.svg",
-          ]
-
-          missing = [
-              name for name in required_files
-              if not os.path.isfile(os.path.join(OUT, name))
-          ]
-
-          if missing:
-              raise SystemExit("Missing generated SVG files: " + ", ".join(missing))
-
-          print("Successfully generated all profile assets:")
-          for name in required_files:
-              print(f" - {name}")
+          svg('streak', 1000, 150, panel(1000,150) + '''
+            <text x="500" y="58" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="24" font-weight="700" text-anchor="middle">KEEP BUILDING. KEEP LEARNING.</text>
+            <text x="500" y="98" fill="#58a6ff" font-family="Segoe UI,Arial" font-size="18" text-anchor="middle">Consistency turns small commits into meaningful progress.</text>''', 'Contribution motivation')
           PY
 
       - name: Publish generated assets to output branch
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -e
-          cd dist
-
-          git init --quiet --initial-branch=output
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add --all
-          git commit --quiet -m "Update profile assets"
-
-          git push --force \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            HEAD:output
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: output
+          force_orphan: true
